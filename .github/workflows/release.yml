@@ -17,7 +17,7 @@ permissions:
 jobs:
   build:
     name: Build
-    runs-on: [self-hosted, linux, x64, generic]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -44,7 +44,7 @@ jobs:
   release:
     name: Create Release
     needs: build
-    runs-on: [self-hosted, linux, x64, generic]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Download all artifacts
